@@ -1,0 +1,24 @@
+[Unit]
+Description=SFTP Web File Manager (Tailscale)
+After=network.target tailscaled.service
+Wants=tailscaled.service
+
+[Service]
+Type=simple
+User=%i
+WorkingDirectory=/opt/sftp-web
+ExecStart=/usr/bin/node /opt/sftp-web/server.js
+Restart=always
+RestartSec=5
+Environment=NODE_ENV=production
+Environment=PORT=3000
+Environment=BIND_HOST=0.0.0.0
+
+# Hardening
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ReadWritePaths=/tmp
+
+[Install]
+WantedBy=multi-user.target
